@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amrita Vishwa Vidyapeetham – PhD Research Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8670A;
+    --deep-saffron: #B84D00;
+    --maroon: #6B1515;
+    --gold: #C9981A;
+    --cream: #FDF6EC;
+    --off-white: #FAF7F2;
+    --charcoal: #1E1A16;
+    --mid-gray: #6B6460;
+    --light-gray: #EDE8E2;
+    --border: #D8CEBC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--charcoal);
+    line-height: 1.6;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--maroon);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 6px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.04em;
+  }
+  .topbar a { color: #f5d789; text-decoration: none; }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #fff 0%, var(--cream) 100%);
+    border-bottom: 3px solid var(--saffron);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 90px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  }
+
+  .logo-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo-circle {
+    width: 62px; height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--maroon));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+  .logo-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--maroon);
+    line-height: 1.1;
+  }
+  .logo-text p {
+    font-size: 0.7rem;
+    color: var(--mid-gray);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  nav {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+  }
+  nav a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  nav a:hover { background: var(--light-gray); color: var(--maroon); }
+  nav a.active {
+    background: var(--saffron);
+    color: #fff;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, var(--maroon) 0%, #3a0808 60%, #1a0404 100%);
+    padding: 70px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(232, 103, 10, 0.12);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 20%;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: rgba(201, 152, 26, 0.08);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,103,10,0.25);
+    color: #f5a959;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(232,103,10,0.4);
+    margin-bottom: 18px;
+  }
+  .hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h2 span { color: #f5a959; }
+  .hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 580px;
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: left;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ── HOW TO APPLY ── */
+  .how-bar {
+    background: var(--saffron);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .how-bar strong {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .how-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.8rem;
+  }
+  .how-step .num {
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .arrow { color: rgba(255,255,255,0.5); font-size: 1rem; }
+
+  /* ── FILTERS ── */
+  .filters-wrap {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 90px;
+    z-index: 90;
+  }
+  .filter-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--mid-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .filter-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--charcoal);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-weight: 500;
+  }
+  .filter-btn:hover { border-color: var(--saffron); color: var(--saffron); }
+  .filter-btn.active {
+    background: var(--saffron);
+    border-color: var(--saffron);
+    color: #fff;
+  }
+  .search-box {
+    margin-left: auto;
+    position: relative;
+  }
+  .search-box input {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px 7px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: var(--charcoal);
+    outline: none;
+    width: 240px;
+    transition: border-color 0.18s;
+  }
+  .search-box input:focus { border-color: var(--saffron); }
+  .search-box svg {
+    position: absolute;
+    left: 11px; top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.4;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 36px 40px 60px;
+  }
+
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .results-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .results-header span {
+    font-size: 0.82rem;
+    color: var(--mid-gray);
+  }
+
+  /* ── PROJECT GRID ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.22s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    border-color: var(--saffron);
+    box-shadow: 0 8px 32px rgba(232,103,10,0.12);
+    transform: translateY(-2px);
+  }
+
+  .card-stripe {
+    height: 4px;
+  }
+
+  .card-body {
+    padding: 22px 22px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .code-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--maroon);
+    background: #fdf0ec;
+    border: 1px solid #f5c8b5;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-family: 'DM Sans', monospace;
+  }
+  .dept-tag {
+    font-size: 0.7rem;
+    background: var(--light-gray);
+    color: var(--mid-gray);
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .campus-tag {
+    margin-left: auto;
+    font-size: 0.68rem;
+    color: var(--saffron);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .card p.desc {
+    font-size: 0.82rem;
+    color: var(--mid-gray);
+    line-height: 1.6;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    padding: 12px 22px 16px;
+    border-top: 1px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .faculty-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .faculty-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    line-height: 1.2;
+  }
+  .faculty-desig {
+    font-size: 0.68rem;
+    color: var(--mid-gray);
+  }
+
+  .apply-btn {
+    background: var(--saffron);
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s;
+    white-space: nowrap;
+  }
+  .apply-btn:hover { background: var(--deep-saffron); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+  }
+  .modal-header {
+    padding: 28px 32px 22px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+  }
+  .modal-close {
+    float: right;
+    background: var(--light-gray);
+    border: none;
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--mid-gray);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .modal-close:hover { background: #fde8dc; color: var(--saffron); }
+  .modal-code { font-size: 0.8rem; font-weight: 700; color: var(--saffron); letter-spacing: 0.1em; margin-bottom: 8px; }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.3;
+    padding-right: 40px;
+  }
+  .modal-body { padding: 24px 32px 32px; }
+  .modal-section { margin-bottom: 22px; }
+  .modal-section h5 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 8px;
+  }
+  .modal-section p {
+    font-size: 0.88rem;
+    color: var(--charcoal);
+    line-height: 1.7;
+  }
+  .modal-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .modal-tag {
+    background: var(--light-gray);
+    color: var(--charcoal);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .sdg-tag {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .modal-apply {
+    width: 100%;
+    background: var(--saffron);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s;
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+  }
+  .modal-apply:hover { background: var(--deep-saffron); }
+
+  .hidden { display: none !important; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 24px 40px;
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+  footer span { color: var(--gold); }
+
+  /* Colors per department */
+  .c-CSE { background: #2563eb; }
+  .c-EEE { background: #7c3aed; }
+  .c-ECE { background: #0891b2; }
+  .c-CEM { background: #b45309; }
+  .c-MEE { background: #059669; }
+  .c-CVL { background: #d97706; }
+  .c-AIE { background: #dc2626; }
+  .c-MAT { background: #7c3aed; }
+  .c-PHY { background: #0e7490; }
+  .c-ADS { background: #6b21a8; }
+  .c-WNA { background: #0f766e; }
+  .c-OTH { background: #6b7280; }
+
+  .stripe-CSE { background: #2563eb; }
+  .stripe-EEE { background: #7c3aed; }
+  .stripe-ECE { background: #0891b2; }
+  .stripe-CEM { background: #b45309; }
+  .stripe-MEE { background: #059669; }
+  .stripe-CVL { background: #d97706; }
+  .stripe-AIE { background: #dc2626; }
+  .stripe-MAT { background: #7c3aed; }
+  .stripe-PHY { background: #0e7490; }
+  .stripe-ADS { background: #6b21a8; }
+  .stripe-WNA { background: #0f766e; }
+  .stripe-OTH { background: #6b7280; }
+
+  @media (max-width: 768px) {
+    header { padding: 0 16px; }
+    .hero { padding: 40px 16px 50px; }
+    .hero h2 { font-size: 2rem; }
+    main { padding: 24px 16px 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .filters-wrap { padding: 12px 16px; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>Amrita Vishwa Vidyapeetham – NAAC A++ </span>
+   <a href="#">phd@amrita.edu</a></span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-block">
+    <div class="logo-circle">A</div>
+    <div class="logo-text">
+      <h1>Amrita Vishwa Vidyapeetham</h1>
+    </div>
+  </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Research</a>
+    <a href="#" class="active">PhD Portal</a>
+    <a href="#">Campuses</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🎓 PhD Admissions 2026 – Now Open</div>
+    <h2>Pursue Doctoral Research<br>at <span>Amrita</span></h2>
+    <p>Explore funded, faculty-led research projects across engineering, science, and technology. Use your Project Code to apply directly through the Amrita PhD Application Portal.</p>
+  </div>
+</section>
+
+<!-- HOW TO APPLY -->
+<div class="how-bar">
+  <strong>How to Apply:</strong>
+  <div class="how-step"><div class="num">1</div>Browse & select a project</div>
+  <span class="arrow">→</span>
+  <div class="how-step"><div class="num">2</div>Note the Project Code</div>
+  <span class="arrow">→</span>
+  <div class="how-step"><div class="num">3</div>Visit Amrita PhD Portal</div>
+  <span class="arrow">→</span>
+  <div class="how-step"><div class="num">4</div>Enter code while applying</div>
+  <span class="arrow">→</span>
+  <div class="how-step"><div class="num">5</div>Submit application</div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-wrap">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" onclick="filterProjects('ALL', this)">All</button>
+  <button class="filter-btn" onclick="filterProjects('CSE', this)">CSE</button>
+  <button class="filter-btn" onclick="filterProjects('EEE', this)">EEE</button>
+  <button class="filter-btn" onclick="filterProjects('ECE', this)">ECE</button>
+  <button class="filter-btn" onclick="filterProjects('CEM', this)">Chem. Eng.</button>
+  <button class="filter-btn" onclick="filterProjects('MEE', this)">Mech. Eng.</button>
+  <button class="filter-btn" onclick="filterProjects('CVL', this)">Civil Eng.</button>
+  <button class="filter-btn" onclick="filterProjects('AIE', this)">AI & ML</button>
+  <button class="filter-btn" onclick="filterProjects('OTH', this)">Others</button>
+  <div class="search-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="search-input" placeholder="Search by title, faculty, keyword…" oninput="searchProjects(this.value)">
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+  <div class="results-header">
+    <h3>Available Research Projects</h3>
+    <span id="result-count">Showing research projects</span>
+  </div>
+  <div class="projects-grid" id="projects-grid"></div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><span>Amrita Vishwa Vidyapeetham</span> – PhD Research Portal</p>
+  <p>For queries: <span>phd@amrita.edu</span> &nbsp;|&nbsp; This portal lists faculty-submitted research projects for PhD admissions 2026.</p>
+</footer>
+
+<script>
+const projects = [
+  { code:"CBECEM001", dept:"CEM", deptLabel:"Chemical Engineering", campus:"Coimbatore", faculty:"Dr. Udaya Bhaskar Reddy Ragula", desig:"Professor", title:"Continuous Production of Nanomaterials in Microchannel Reactors", desc:"The global demand for nanomaterials is expected to grow at a cumulative annual growth rate of ~16%. Microchannel reactors known for efficient heat and mass transfer can be used for sustainable production of nanomaterials.", thematic:"Sustainable and Intensified Manufacturing", sdg:"" },
+  { code:"CBECEM002", dept:"CEM", deptLabel:"Chemical Engineering", campus:"Coimbatore", faculty:"Dr. Udaya Bhaskar Reddy Ragula", desig:"Professor", title:"High-Temperature Electrochemical Membrane Reactors for Olefins and Hydrogen", desc:"This work addresses the use of high-temperature electrochemical membrane reactors to increase reaction efficiency and reduce the cost of separation for olefin and hydrogen production.", thematic:"Process Intensification and Cleaner Production", sdg:"" },
+  { code:"CBECEM003", dept:"CEM", deptLabel:"Chemical Engineering", campus:"Coimbatore", faculty:"Dr. Udaya Bhaskar Reddy Ragula", desig:"Professor", title:"Plasma-Enhanced Catalytic Reactors for Hydrogen Production from Biomass", desc:"Development of plasma-enhanced catalytic reactors for continuous hydrogen production from renewable biomass and biogas, aligned with the Paris Agreement 2015.", thematic:"Clean Energy", sdg:"" },
+  { code:"CBECEM004", dept:"CEM", deptLabel:"Chemical Engineering", campus:"Coimbatore", faculty:"Dr. Udaya Bhaskar Reddy Ragula", desig:"Professor", title:"Photo-Catalytic Microchannel Reactor for NOX Reduction from Automobile Exhaust", desc:"Development of photocatalytic microchannel reactor systems that eliminate the need for AdBlue urea solution in catalytic reduction of hazardous NOX emissions.", thematic:"Climate Action", sdg:"" },
+  { code:"CBECEM005", dept:"CEM", deptLabel:"Chemical Engineering", campus:"Coimbatore", faculty:"Dr. Udaya Bhaskar Reddy Ragula", desig:"Professor", title:"Catalyst Development for Continuous Production of Dihydroxyacetone from Glycerol", desc:"This work addresses a thermocatalytic route to produce DHA from glycerol via selective partial oxidation, addressing the growing demand for DHA in cosmetics and health care.", thematic:"Sustainable Manufacturing", sdg:"" },
+  { code:"CBECEM006", dept:"CEM", deptLabel:"Chemical Engineering", campus:"Coimbatore", faculty:"Dr. K Nithya", desig:"Associate Professor", title:"Integrated Toxicity Profiling and Remediation of Pesticide Residues in Water", desc:"Nano-catalytic and membrane-based treatment technologies for detection, toxicological assessment, and remediation of emerging pesticide residues in water systems.", thematic:"Emerging Contaminants and Toxicity Assessment", sdg:"" },
+  { code:"CBECEM007", dept:"CEM", deptLabel:"Chemical Engineering", campus:"Coimbatore", faculty:"Dr. Sindhu S", desig:"Assistant Professor", title:"Production of Biofuel from Biomass", desc:"Research on biofuel production from agricultural waste residues, algae, and municipal solid waste through thermochemical conversion and biological processes.", thematic:"Sustainable and Clean Energy", sdg:"" },
+  { code:"CBEMEE001", dept:"MEE", deptLabel:"Mechanical Engineering", campus:"Coimbatore", faculty:"Dr. R. Vaira Vignesh", desig:"Asst. Prof. (Selection Grade)", title:"Surface Metallization Strategies for Graphite-Alumina Brazing in Vacuum Electron Devices", desc:"Developing surface metallization techniques for graphite to enable reliable brazing with alumina, focusing on coating design, interfacial microstructure, wettability, and joint performance.", thematic:"Advanced Materials and Surface Engineering", sdg:"" },
+  { code:"CBEMAT001", dept:"OTH", deptLabel:"Mathematics", campus:"Coimbatore", faculty:"Dr. K Somasundaram", desig:"Professor", title:"NeuroAI for Medical Imaging", desc:"The combination of Artificial Intelligence and Neuroscience applied to address critical medical imaging problems.", thematic:"Neuro-AI for Medical Imaging", sdg:"" },
+  { code:"CBEEEE001", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Dr. K.R.M. Vijaya Chandrakala", desig:"Associate Professor", title:"DER Market Management with Cyber-Physical Co-Simulation for Grid Resilience", desc:"A cyber-physical co-simulation framework for DER market management with microgrid/nanogrid integration and Typhoon HIL validation, enabling resilient grid operation.", thematic:"Smart and Sustainable Grid", sdg:"" },
+  { code:"CBEEEE002", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Dr. P. Arun Mozhi Devan", desig:"Asst. Prof. (Senior Grade)", title:"Advanced Control Strategies for Fractional-Order and Nonlinear Systems", desc:"Research on fractional-order controllers, nonlinear and multivariable control, and intelligent automation for robotics, autonomous systems, and industrial processes.", thematic:"Intelligent Control Systems for Autonomous and Industrial Applications", sdg:"Industry, Innovation and Infrastructure" },
+  { code:"CBEEEE003", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Dr. S Sampath Kumar", desig:"Asst. Prof. (Selection Grade)", title:"Onboard EV Charger for DTC-IM Drive Based Electric Vehicle with SEPIC Converter", desc:"Direct torque controlled induction motor drive for electric vehicles with onboard charging using SEPIC Converter-based power converters.", thematic:"Sustainable Electric Drives", sdg:"Industry, Innovation and Infrastructure" },
+  { code:"CBEEEE004", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Dr. Ilango Karuppasamy", desig:"Associate Professor", title:"Intelligent Sustainable Energy Systems: Smart Grids, EVs & Battery Management", desc:"Developing intelligent and sustainable energy systems integrating AI, renewable energy, and advanced power electronics for smart grids, electric mobility, and decentralized systems.", thematic:"Intelligent Sustainable Power and Energy Systems", sdg:"Affordable and Clean Energy" },
+  { code:"CBEEEE005", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Dr. P. Arun Mozhi Devan", desig:"Asst. Prof. (Senior Grade)", title:"Intelligent Control Systems: Fractional-Order & AI-Based Industrial Automation", desc:"Advanced control systems including fractional-order controllers, nonlinear and multivariable control with real-time implementation in robotics and industrial processes.", thematic:"Intelligent Control Systems", sdg:"Industry, Innovation and Infrastructure" },
+  { code:"CBEEEE006", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Praveen Kumar N", desig:"Assistant Professor (SG)", title:"AI-Driven Fault Diagnosis of Electric Vehicle Propulsion Motors", desc:"An indigenous real-time diagnostic system for early fault detection, classification, and predictive maintenance of EV motors using non-invasive techniques and machine learning.", thematic:"Electric Vehicle Technology and Sustainable Mobility", sdg:"Affordable and Clean Energy; Climate Action" },
+  { code:"CBEEEE007", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Dr. K.R.M. Vijaya Chandrakala", desig:"Associate Professor", title:"Hybrid Energy Storage System (Fuel Cells + Batteries + Supercapacitors) for EVs", desc:"Design and development of a HESS integrating fuel cells, batteries, and supercapacitors for next-generation EV powertrains with intelligent energy management strategies.", thematic:"Sustainable Electric Mobility", sdg:"Affordable and Clean Energy" },
+  { code:"CBEEEE008", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Dr. K.R.M. Vijaya Chandrakala", desig:"Associate Professor", title:"Multi-Phase Permanent Magnet Starter/Generator for MEA, EV and Submarine Applications", desc:"Design of a robust multi-phase PMS/G system with bidirectional DC-AC converter for electrified platforms, focusing on fault tolerance, advanced control strategies, and hardware validation.", thematic:"Intelligent Energy Systems for Transportation", sdg:"Industry, Innovation and Infrastructure" },
+  { code:"CBEEEE009", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Dr. K.R.M. Vijaya Chandrakala", desig:"Associate Professor", title:"Cyber-Physical Co-Simulation Framework for Distributed Energy Resource Management", desc:"Development of a CPS architecture integrating physical power system components with digital twin environments for DER coordination and smart grid resilience.", thematic:"Smart Grid", sdg:"Sustainable Cities and Communities" },
+  { code:"CBEEEE010", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Sivraj P", desig:"Asst. Prof. (Selection Grade)", title:"AI-Enabled EV–Grid Communication and Control Framework (V2G/V2X)", desc:"Next-generation communication and control framework integrating embedded systems, AI, and communication protocols for efficient EV-grid interaction.", thematic:"Intelligent EV–Grid Communication & Control", sdg:"Affordable and Clean Energy; Climate Action" },
+  { code:"CBEEEE011", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Sivraj P.", desig:"Asst. Prof. (Selection Grade)", title:"AI-Driven Battery Intelligence for Advanced BMS in Electric Vehicles", desc:"Next-generation intelligent Battery Management Systems using data-driven and physics-informed modeling for accurate SoC, SoH, SoP and RUL estimation.", thematic:"AI for Battery Intelligence & BMS Systems", sdg:"Affordable and Clean Energy" },
+  { code:"CBEEEE012", dept:"EEE", deptLabel:"EEE", campus:"Coimbatore", faculty:"Dr. Kanakaasabapathy P", desig:"Professor", title:"Dynamic Magnetic Alignment for Shore-to-Ship Wireless EV Charging Infrastructure", desc:"Advanced wireless energy transfer systems with dynamic coupling alignment for heavy-EV maritime E-mobility, incorporating AI/ML-based optimization.", thematic:"E-Mobility, Wireless Power Transfer", sdg:"Affordable and Clean Energy" },
+  { code:"CBECSE001", dept:"CSE", deptLabel:"Computer Science", campus:"Coimbatore", faculty:"K. Abirami", desig:"Asst. Prof. (Senior Grade)", title:"SmartCloud: Autonomous Workload Scheduling Using Reinforcement Learning", desc:"Autonomous cloud workload scheduling using Reinforcement Learning and Predictive Analytics to optimise resource allocation, energy efficiency, and SLA compliance.", thematic:"Cloud Computing", sdg:"" },
+  { code:"CBECSE002", dept:"CSE", deptLabel:"Computer Science", campus:"Coimbatore", faculty:"Dr. G Jeyakumar", desig:"Professor", title:"Adaptive Evolutionary Algorithm Framework for Many-Objective Optimization", desc:"Designing and implementing an adaptive evolutionary algorithm framework to address challenges of solving many-objective optimization problems in engineering design.", thematic:"Soft Computing for Real-World Problems", sdg:"" },
+  { code:"CBECSE003", dept:"CSE", deptLabel:"Computer Science", campus:"Coimbatore", faculty:"Dr. Bagyammal T", desig:"Assistant Professor", title:"Deep Learning Framework for Shelf-Life Prediction of Perishable Foods", desc:"A deep learning framework integrating heterogeneous data sources for accurate shelf-life prediction of perishable foods under dynamic environmental conditions.", thematic:"Vision Language and Intelligent Learning", sdg:"Zero Hunger; Climate Action" },
+  { code:"CBECSE004", dept:"CSE", deptLabel:"Computer Science", campus:"Coimbatore", faculty:"Dr. Senthilkumar Mathi", desig:"Associate Professor", title:"Semantic-Driven Explainable AI Routing Framework for Industrial IoT", desc:"A lightweight, semantic-driven and explainable AI-based routing framework for IIoT, enhancing energy efficiency, reliability, and trust in resource-constrained networks.", thematic:"Sustainable Industrial IoT + Semantic-aware + XAI", sdg:"Affordable and Clean Energy" },
+  { code:"CBEECE001", dept:"ECE", deptLabel:"ECE", campus:"Coimbatore", faculty:"Harshavardhan Singh", desig:"Assistant Professor", title:"AI-Driven SAR Image Classification and High-Performance Radar System Design", desc:"Next-generation radar imaging and sensing systems integrating CEM, SAR, and AI for high-resolution target detection, classification, and environmental monitoring.", thematic:"AI-Enabled Electromagnetic Systems and Radar Signal Processing", sdg:"Industry, Innovation and Infrastructure" },
+  { code:"CBEECE002", dept:"ECE", deptLabel:"ECE", campus:"Coimbatore", faculty:"Dr. J. Aravinth", desig:"Associate Professor", title:"AI-Driven GIS, Remote Sensing and SAR Analytics for Earth Observation", desc:"Advanced hyperspectral/multispectral image analysis with deep learning and SAR signal processing for precision agriculture, climate analysis, and environmental monitoring.", thematic:"AI-Driven GIS, Remote Sensing and SAR Analytics", sdg:"Sustainable Cities; Climate Action" },
+  { code:"CBEECE003", dept:"ECE", deptLabel:"ECE", campus:"Coimbatore", faculty:"Dr. Shanmugha Sundaram G A", desig:"Associate Professor", title:"Orbital Edge Intelligence: End-Point AI for Space-Based Earth Observation", desc:"Migration of data processing and geospatial analytics from ground servers onto satellite platforms using federated learning, specialized accelerators, and lightweight models.", thematic:"Habitable Planet and Resilient Ecosystems", sdg:"Industry, Innovation and Infrastructure; Climate Action" },
+  { code:"CBEECE004", dept:"ECE", deptLabel:"ECE", campus:"Coimbatore", faculty:"Dr. Ganesan M", desig:"AP(S.G)", title:"Smart City Development: Hygiene, Clean Water and Sanitation", desc:"Research on developing cities with proper hygienic environments, clean water, and sanitation towards good health and well-being as villages expand to industrial hubs.", thematic:"Smart City Development", sdg:"Good Health; Sustainable Cities; Climate Action" },
+  { code:"CBECVL001", dept:"CVL", deptLabel:"Civil Engineering", campus:"Coimbatore", faculty:"Mini K M", desig:"Professor", title:"Phase Change Material (PCM) for Thermal Insulation in Buildings", desc:"Development of PCM incorporated into concrete to enhance thermal insulation, absorbing heat during day and releasing it at night for comfortable indoor temperatures.", thematic:"Thermal Insulation in Buildings – Sustainable Approach", sdg:"" },
+  { code:"CBECVL002", dept:"CVL", deptLabel:"Civil Engineering", campus:"Coimbatore", faculty:"Dr. Krishnan K", desig:"Assistant Professor", title:"Blast Resistance Analysis of Road and Railway Tunnels", desc:"Numerical modelling to evaluate blast scenarios, damage mechanisms, and structural response in road and railway tunnels to develop safer design guidelines.", thematic:"Blast Resistance; Tunnel Stability under Dynamic Loads", sdg:"Sustainable Cities and Communities" },
+  { code:"CBECVL003", dept:"CVL", deptLabel:"Civil Engineering", campus:"Coimbatore", faculty:"Dr. Viswanath P", desig:"Asst. Prof. (Sr.Gr.)", title:"Geosynthetics for Soil Reinforcement and Geoenvironmental Applications", desc:"Establishing lab for geosynthetics and geotechnical engineering research under the National Technical Textile Mission (Rs 2.29 crore project).", thematic:"Sustainable Infrastructures", sdg:"Clean Water; Industry, Innovation and Infrastructure" },
+  { code:"CBECVL004", dept:"CVL", deptLabel:"Civil Engineering", campus:"Coimbatore", faculty:"Vijayanarayanan AR", desig:"Asst. Prof. (Sr. Gr.)", title:"Performance-Based Design for Resilient Civil Infrastructure under Multi-Hazard Conditions", desc:"Developing a performance-based engineering framework quantifying infrastructure resilience in terms of functionality, damage, recovery time, and post-disaster operability.", thematic:"Resilient Infrastructure, Performance-based Design", sdg:"Sustainable Cities and Communities" },
+  { code:"CBECVL005", dept:"CVL", deptLabel:"Civil Engineering", campus:"Coimbatore", faculty:"Dr. Kishore M S", desig:"Assistant Professor", title:"Geotechnical Earthquake Engineering and Sustainable Ground Improvement", desc:"Research on seismic performance of geotechnical systems and sustainable soft soil improvement using eco-friendly stabilization techniques for disaster-prone regions.", thematic:"Geotechnical Earthquake Engineering and Ground Stabilization", sdg:"Industry; Sustainable Cities" },
+  { code:"CBEAIE001", dept:"AIE", deptLabel:"Artificial Intelligence", campus:"Coimbatore", faculty:"Dr. Akhil V M", desig:"Asst. Prof. (Sr. Gd.)", title:"AI-Driven Intelligent Rehabilitation Robotics Using Multimodal Biosignal Integration", desc:"AI-driven rehabilitation robotics integrating EMG, EEG, and IMU biosignals to develop intelligent, adaptive assistive systems with machine learning and human–robot interaction.", thematic:"AI and Robotics for Healthcare", sdg:"" },
+  { code:"CBEAIE002", dept:"AIE", deptLabel:"Artificial Intelligence", campus:"Coimbatore", faculty:"Dr. V Sowmya", desig:"Associate Professor", title:"Artificial Intelligence for Multimodal Healthcare Data Analysis", desc:"AI models integrating imaging, clinical, and sensor data for improved diagnosis and prediction, focusing on data fusion, interpretability, and privacy-preserving methods.", thematic:"AI for Healthcare Data Analysis", sdg:"Good Health and Well Being" },
+  { code:"CBEAIE003", dept:"AIE", deptLabel:"Artificial Intelligence", campus:"Coimbatore", faculty:"Archudha A", desig:"Assistant Professor", title:"Generalized Graph Neural Network Architecture for Diverse Graph Structures", desc:"Development of a generalized GNN framework capable of handling diverse graph structures, addressing scalability, generalization, and performance consistency across graph domains.", thematic:"Graph Learning and Intelligent Systems", sdg:"" },
+  { code:"CBEAIE004", dept:"AIE", deptLabel:"Artificial Intelligence", campus:"Coimbatore", faculty:"Ayswarya R Kurup", desig:"Assistant Professor", title:"Trustworthy Vision-Language Models for Multimodal Misinformation Detection", desc:"Building trustworthy VLMs for detecting multimodal misinformation in low-resource Indian languages and code-mixed settings, with adversarial hardening and explainable rationales.", thematic:"Trustworthy AI, NLP", sdg:"Peace Justice and Strong Institutions" },
+  { code:"CBEMEE002", dept:"MEE", deptLabel:"Mechanical Engineering", campus:"Coimbatore", faculty:"Dr. Unnikrishnan D", desig:"Assistant Professor", title:"Experimental and Numerical Optimization of Vertical Axis Wind Turbines (VAWTs)", desc:"Designing, fabricating, and optimizing VAWTs for dynamic environments using custom wind tunnel and high-performance computing for sustainable, 24/7 off-grid wind energy.", thematic:"Sustainable Energy Solution – Wind Energy", sdg:"Affordable and Clean Energy" },
+  { code:"CBEMEE003", dept:"MEE", deptLabel:"Mechanical Engineering", campus:"Coimbatore", faculty:"Dr. R Padmanaban", desig:"Associate Professor", title:"AI-Integrated Corrosion Prediction and Design of Magnesium Alloys", desc:"AI-integrated framework combining materials informatics and multiphysics simulation to predict and optimize corrosion behavior of magnesium alloys.", thematic:"Materials Informatics and AI-Driven Materials Engineering", sdg:"Industry, Innovation and Infrastructure" },
+  { code:"CBEMEE004", dept:"MEE", deptLabel:"Mechanical Engineering", campus:"Coimbatore", faculty:"Dr. N. Radhika", desig:"Professor", title:"Refractory High Entropy Alloys and Functionally Graded Composites for High-Temperature Applications", desc:"Design, synthesis, and surface engineering of refractory high entropy alloys and functionally graded composites for extreme temperature aerospace and defense applications.", thematic:"Advanced Material Processing and Characterization", sdg:"Sustainable Materials" },
+  { code:"CBEMEE005", dept:"MEE", deptLabel:"Mechanical Engineering", campus:"Coimbatore", faculty:"K. Rameshkumar", desig:"Professor", title:"Physics-Informed Digital Twins for Rotating Machinery Predictive Maintenance", desc:"Development of physics-informed digital twins for rotating machinery integrating IoT sensors, FEA, and machine learning for predictive maintenance, fault detection, and life estimation.", thematic:"Industrial IoT and Cyber-Physical Systems", sdg:"Industry, Innovation and Infrastructure" },
+  { code:"CBEPHY001", dept:"OTH", deptLabel:"Physics", campus:"Coimbatore", faculty:"Dr. A. Uma Maheswari", desig:"Associate Professor", title:"p-n Heterojunction Based Photo-Rechargeable Capacitor Using Metal Oxides and Perovskites", desc:"Development of a photo-rechargeable capacitor using a perovskite/metal oxide p-n heterojunction for self-powered energy devices bridging photovoltaics and capacitors.", thematic:"Solar Energy Harvesting and Storage", sdg:"" },
+  { code:"CBEMAT002", dept:"OTH", deptLabel:"Mathematics", campus:"Coimbatore", faculty:"Dr. Biswambhar Rakshit", desig:"Assistant Professor", title:"Emergent Behaviours in Coupled Biological Neurons with Higher-Order Interactions", desc:"Study of synchronization, chimera states, and metastable dynamics in neuronal ensembles with complex network topologies and higher-order interactions.", thematic:"Computational Neuroscience", sdg:"" },
+  { code:"CBEMAT003", dept:"OTH", deptLabel:"Mathematics", campus:"Coimbatore", faculty:"Dr. Biswambhar Rakshit", desig:"Assistant Professor", title:"Machine Learning Approaches to Predict Extreme Events and Tipping Points", desc:"Using ML techniques to analyze nonlinear time series data to identify early-warning signals of extreme events and critical transitions in climate, ecology, and finance.", thematic:"Data-Driven Analysis of Complex Systems", sdg:"Climate Action" },
+  { code:"CBEADS001", dept:"OTH", deptLabel:"Amrita Darshanam", campus:"Coimbatore", faculty:"Dr. U. K. V. Sarma", desig:"Asst. Prof. (Sl.Gr.)", title:"Ancient Indian Water Management Techniques for Rural Sustainability (Brihatsamhita)", desc:"Explorative study on adaptability of traditional Indian water management techniques from Varahamihira's Brihatsamhita for contemporary rural water challenges, aligned with SDG 6.", thematic:"Sustainable Water Resource Management and Indian Knowledge Systems", sdg:"Clean Water and Sanitation" },
+  { code:"AMPCSE001", dept:"CSE", deptLabel:"Computer Science", campus:"Amritapuri", faculty:"Don. S", desig:"Associate Professor", title:"AI for Astronomical Research and Automated Space Object Analysis", desc:"Application of Artificial Intelligence for astronomical research and automated analysis of space objects.", thematic:"Artificial Intelligence for Astronomy", sdg:"Industry, Innovation and Infrastructure" },
+  { code:"AMPCSE002", dept:"CSE", deptLabel:"Computer Science", campus:"Amritapuri", faculty:"Dr. Nimmy K", desig:"Asst. Prof. (Level-10)", title:"Secure Authentication for Drone Networks Using Hardware Fingerprints and Cryptographic Protocols", desc:"PhD research in secure authentication for drone networks using PUF/PRNU hardware fingerprints, lightweight cryptographic protocols, and anti-hijacking mechanisms for UAV swarms.", thematic:"Cyber Security", sdg:"Sustainable Cities and Communities" },
+  { code:"AMPCSE003", dept:"CSE", deptLabel:"Computer Science", campus:"Amritapuri", faculty:"Dr. Swaminathan J", desig:"Professor", title:"Intelligent Program Analytics: AI-Enhanced Program Behavior and Repair", desc:"Research on program behavior analysis, specification, verification, debugging, and summarization by extracting models from program execution to uncover temporal properties.", thematic:"Intelligent Program Analytics", sdg:"Quality Education" },
+];
+
+function getDeptColor(dept) {
+  const map = { CSE:'c-CSE', EEE:'c-EEE', ECE:'c-ECE', CEM:'c-CEM', MEE:'c-MEE', CVL:'c-CVL', AIE:'c-AIE', MAT:'c-MAT', PHY:'c-PHY', ADS:'c-ADS', WNA:'c-WNA' };
+  return map[dept] || 'c-OTH';
+}
+function getStripe(dept) {
+  const map = { CSE:'stripe-CSE', EEE:'stripe-EEE', ECE:'stripe-ECE', CEM:'stripe-CEM', MEE:'stripe-MEE', CVL:'stripe-CVL', AIE:'stripe-AIE', MAT:'stripe-MAT', PHY:'stripe-PHY', ADS:'stripe-ADS', WNA:'stripe-WNA' };
+  return map[dept] || 'stripe-OTH';
+}
+function initials(name) {
+  return name.replace(/^Dr\.?\s*/i,'').replace(/^Prof\.?\s*/i,'').split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase() || 'XX';
+}
+
+let currentFilter = 'ALL';
+let currentSearch = '';
+
+function renderProjects() {
+  const grid = document.getElementById('projects-grid');
+  const filtered = projects.filter(p => {
+    const matchDept = currentFilter === 'ALL' || p.dept === currentFilter;
+    const q = currentSearch.toLowerCase();
+    const matchSearch = !q || p.title.toLowerCase().includes(q) || p.faculty.toLowerCase().includes(q) || p.thematic.toLowerCase().includes(q) || p.code.toLowerCase().includes(q) || p.dept.toLowerCase().includes(q);
+    return matchDept && matchSearch;
+  });
+
+  document.getElementById('result-count').textContent = `Showing ${filtered.length} project${filtered.length!==1?'s':''}`;
+
+  grid.innerHTML = filtered.map((p,i) => `
+    <div class="card" onclick="openModal(${projects.indexOf(p)})">
+      <div class="card-stripe ${getStripe(p.dept)}"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="code-badge">${p.code}</span>
+          <span class="dept-tag">${p.deptLabel}</span>
+          <span class="campus-tag">${p.campus}</span>
+        </div>
+        <h4>${p.title}</h4>
+        <p class="desc">${p.desc}</p>
+      </div>
+      <div class="card-footer">
+        <div class="faculty-info">
+          <div class="avatar ${getDeptColor(p.dept)}">${initials(p.faculty)}</div>
+          <div>
+            <div class="faculty-name">${p.faculty}</div>
+            <div class="faculty-desig">${p.desig}</div>
+          </div>
+        </div>
+        <button class="apply-btn" onclick="event.stopPropagation(); openModal(${projects.indexOf(p)})">View & Apply</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProjects(dept, btn) {
+  currentFilter = dept;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects();
+}
+
+function searchProjects(val) {
+  currentSearch = val;
+  renderProjects();
+}
+
+function openModal(idx) {
+  const p = projects[idx];
+  const overlay = document.getElementById('modal-overlay');
+  const content = document.getElementById('modal-content');
+  content.innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-code">${p.code}</div>
+      <div class="modal-title">${p.title}</div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h5>Project Details</h5>
+        <div class="modal-tags">
+          <span class="modal-tag">🏛️ ${p.campus} Campus</span>
+          <span class="modal-tag">📚 ${p.deptLabel}</span>
+        </div>
+      </div>
+      <div class="modal-section">
+        <h5>Faculty Guide</h5>
+        <p><strong>${p.faculty}</strong><br>${p.desig}, ${p.deptLabel}, Amrita ${p.campus}</p>
+      </div>
+      <div class="modal-section">
+        <h5>Project Description</h5>
+        <p>${p.desc}</p>
+      </div>
+      <div class="modal-section">
+        <h5>Research Thematic Area</h5>
+        <p>${p.thematic}</p>
+      </div>
+      ${p.sdg ? `<div class="modal-section"><h5>SDG Alignment</h5><div class="modal-tags">${p.sdg.split(';').map(s=>`<span class="sdg-tag">🌱 ${s.trim()}</span>`).join('')}</div></div>` : ''}
+      <div class="modal-section">
+        <h5>How to Apply</h5>
+        <p>Note your Project Code <strong>${p.code}</strong> and apply through the Amrita PhD Admissions Portal. Select the matching department and enter this code in the project code field during application.</p>
+      </div>
+      <button class="modal-apply" onclick="alert('Redirecting to Amrita PhD Application Portal…\\n\\nPlease use Project Code: ${p.code}')">Apply with Code: ${p.code} →</button>
+    </div>
+  `;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+renderProjects();
+</script>
+</body>
+</html>
